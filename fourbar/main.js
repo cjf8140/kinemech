@@ -18,7 +18,6 @@ let deg = 60;
 let playing = false;
 let drag = null;
 let xf = { s: 1, ox: 0, oy: 0 };
-let psiMin = 0, psiMax = 0;
 let tMin = 0, tMax = 0;
 let trailF = []; // 반시계 방향
 let trailR = []; // 시계 방향
@@ -281,21 +280,6 @@ function update() {
   }
 }
 
-function setFromRocker(psi) {
-  const { B } = solve(deg * Math.PI / 180);
-  psi = Math.max(psiMin * Math.PI / 180, Math.min(psiMax * Math.PI / 180, psi));
-  const Cc = { x: D.x + G.c * Math.cos(psi), y: D.y + G.c * Math.sin(psi) };
-  const dx = Cc.x - A.x, dy = Cc.y - A.y, d = Math.hypot(dx, dy);
-  if (d > G.a + G.b || d < Math.abs(G.b - G.a)) return;
-  const a1 = (G.a * G.a - G.b * G.b + d * d) / (2 * d);
-  const h = Math.sqrt(Math.max(0, G.a * G.a - a1 * a1));
-  const px = A.x + a1 * dx / d, py = A.y + a1 * dy / d;
-  const b1 = { x: px - dy / d * h, y: py + dx / d * h };
-  const b2 = { x: px + dy / d * h, y: py - dx / d * h };
-  const Bn = Math.hypot(b1.x - B.x, b1.y - B.y) < Math.hypot(b2.x - B.x, b2.y - B.y) ? b1 : b2;
-  deg = (Math.atan2(Bn.y, Bn.x) * 180 / Math.PI + 360) % 360;
-}
-
 function toScreen(p) {
   return [xf.ox + (p.x - VIEW.x0) * xf.s, xf.oy + (VIEW.y1 - p.y) * xf.s];
 }
@@ -307,8 +291,8 @@ function nearJoint(e, p) {
 }
 
 cv.addEventListener('pointerdown', e => {
-  const { B, C } = solve(deg * Math.PI / 180);
-  drag = C && nearJoint(e, C) ? 'C' : nearJoint(e, B) ? 'B' : null;
+  const { B } = solve(deg * Math.PI / 180);
+  drag = nearJoint(e, B) ? 'B' : null;
   if (!drag) return;
   playing = false;
   playEl.textContent = '▶ 재생';
@@ -323,10 +307,9 @@ cv.addEventListener('pointermove', e => {
     y: VIEW.y1 - (e.clientY - r.top - xf.oy) / xf.s,
   };
   if (drag === 'B') deg = (Math.atan2(m.y - A.y, m.x - A.x) * 180 / Math.PI + 360) % 360;
-  else if (drag === 'C') setFromRocker(Math.atan2(m.y - D.y, m.x - D.x));
   else {
-    const { B, C } = solve(deg * Math.PI / 180);
-    cv.style.cursor = (C && nearJoint(e, C)) || nearJoint(e, B) ? 'grab' : 'default';
+    const { B } = solve(deg * Math.PI / 180);
+    cv.style.cursor = nearJoint(e, B) ? 'grab' : 'default';
     return;
   }
   update();
@@ -340,14 +323,19 @@ const endDrag = () => {
 cv.addEventListener('pointerup', endDrag);
 cv.addEventListener('pointercancel', endDrag);
 
-let last = 0;
+let last = 0, acc = 0;
 function tick(ts) {
   if (!playing) return;
   const dt = Math.min(0.05, (ts - last) / 1000 || 0);
   last = ts;
-  deg = (deg + dt * 60) % 360;
-  update();
-  draw();
+  acc += dt * 60;                 // 60°/s, 도 단위 누적 후 1도씩
+  const n = Math.floor(acc);
+  if (n > 0) {
+    acc -= n;
+    deg = (deg + n) % 360;
+    update();
+    draw();
+  }
   requestAnimationFrame(tick);
 }
 
@@ -365,6 +353,10 @@ playEl.addEventListener('click', () => {
   playing = !playing;
   playEl.textContent = playing ? '❚❚ 정지' : '▶ 재생';
   if (playing) {
+    deg = Math.floor(deg);        // 재생 시작 시 소수점 버리고 정수로
+    acc = 0;
+    update();
+    draw();
     last = performance.now();
     requestAnimationFrame(tick);
   }
@@ -383,11 +375,12 @@ trailChk.addEventListener('change', draw);
 })();
 
 // 로커 최소·최대각(양 끝단)과 그때의 크랭크 각을 0.05° 샘플링으로 찾음
+let psiLo = Infinity, psiHi = -Infinity;
 for (let i = 0; i < 360; i += 0.05) {
   const C = solve(i * Math.PI / 180).C;
   const psi = Math.atan2(C.y - D.y, C.x - D.x);
-  if (psi < psiMin) { psiMin = psi; tMin = i; }
-  if (psi > psiMax) { psiMax = psi; tMax = i; }
+  if (psi < psiLo) { psiLo = psi; tMin = i; }
+  if (psi > psiHi) { psiHi = psi; tMax = i; }
 }
 // 등시간(0.1초 = 크랭크 6°) 자취. 반시계는 C 궤적 바깥(+4mm), 시계는 안쪽(-4mm)으로 띄워 두 궤적을 분리
 const cAt = (t, dr) => {

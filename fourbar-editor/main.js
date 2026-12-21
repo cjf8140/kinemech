@@ -428,7 +428,7 @@ function pickJoint(e) {
     const r = cv.getBoundingClientRect();
     const [sx, sy] = toScreen(p);
     const d = Math.hypot(e.clientX - r.left - sx, e.clientY - r.top - sy);
-    if (d <= bd) { bd = d; best = k; }
+    if (d <= 24 && (best === null || d < bd)) { bd = d; best = k; }
   }
   return best;
 }
@@ -511,14 +511,19 @@ const endDrag = () => {
 cv.addEventListener('pointerup', endDrag);
 cv.addEventListener('pointercancel', endDrag);
 
-let last = 0;
+let last = 0, acc = 0;
 function tick(ts) {
   if (!playing) return;
   const dt = Math.min(0.05, (ts - last) / 1000 || 0);
   last = ts;
-  deg = (deg + dt * 60) % 360;
-  update();
-  draw();
+  acc += dt * 60;                 // 60°/s, 도 단위 누적 후 1도씩
+  const n = Math.floor(acc);
+  if (n > 0) {
+    acc -= n;
+    deg = (deg + n) % 360;
+    update();
+    draw();
+  }
   requestAnimationFrame(tick);
 }
 
@@ -536,6 +541,10 @@ playEl.addEventListener('click', () => {
   playing = !playing;
   playEl.textContent = playing ? '❚❚ 정지' : '▶ 재생';
   if (playing) {
+    deg = Math.floor(deg);        // 재생 시작 시 소수점 버리고 정수로
+    acc = 0;
+    update();
+    draw();
     last = performance.now();
     requestAnimationFrame(tick);
   }
