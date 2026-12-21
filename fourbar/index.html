@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4절링크 · 기구학</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>4절링크 기구</h1>
+  <p>주동절을 돌리면 커플러를 거쳐 종동절이 움직임.</p>
+</header>
+<main>
+  <div class="stage"><canvas id="cv" aria-label="4절링크 애니메이션"></canvas></div>
+  <section class="panel">
+    <div class="row">
+      <label for="ang">주동절 각 (<span class="sym theta">θ</span>)</label>
+      <span class="deg"><input id="angNum" type="number" min="0" max="360" step="0.1" value="60" inputmode="decimal">°</span>
+    </div>
+    <input id="ang" type="range" min="0" max="360" step="0.1" value="60">
+    <button id="play" type="button">▶ 재생</button>
+    <label class="chk"><input id="trailChk" type="checkbox" checked> C점 자취 표시</label>
+
+    <dl class="readout">
+      <div><dt>종동절 각 (<span class="sym psi">ψ</span>)</dt><dd id="rockerOut">–</dd></div>
+      <div class="wide"><dt>Grashof 조건 (s+l ≤ p+q)</dt><dd id="grashofOut">–</dd></div>
+    </dl>
+
+    <ul class="legend">
+      <li><i class="sw driver"></i>주동절</li>
+      <li><i class="sw coupler"></i>커플러</li>
+      <li><i class="sw follower"></i>종동절</li>
+      <li><i class="sw trail"></i>C점 · 반시계 방향 (0.1초 간격)</li>
+      <li><i class="sw trail ret"></i>C점 · 시계 방향 (0.1초 간격)</li>
+    </ul>
+    <p class="note">B나 C를 드래그해도 움직인다.</p>
+  </section>
+  <section class="card">
+    <h2>종동절 각(ψ) – 주동절 각(θ) 그래프 <small>0 ~ 4π rad</small></h2>
+    <svg id="graph" viewBox="0 0 640 200" role="img" aria-label="주동절 각에 대한 종동절 각 그래프"></svg>
+  </section>
+</main>
+<script src="main.js"></script>
+</body>
+</html>

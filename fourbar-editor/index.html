@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4절링크 편집기 · 기구학</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>4절링크 편집기</h1>
+  <p>캔버스에서 관절을 끌어 기구를 바꾼다. A·D는 고정점, B·C는 링크 끝.</p>
+</header>
+<main>
+  <div class="stage"><canvas id="cv" aria-label="4절링크 애니메이션"></canvas></div>
+  <section class="panel">
+    <div class="row">
+      <label for="ang">주동절 각 (<span class="sym theta">θ</span>)</label>
+      <span class="deg"><input id="angNum" type="number" min="0" max="360" step="0.1" value="90" inputmode="decimal">°</span>
+    </div>
+    <input id="ang" type="range" min="0" max="360" step="0.1" value="90">
+    <button id="play" type="button">▶ 재생</button>
+    <label class="chk"><input id="trailChk" type="checkbox" checked> P점 궤적 표시</label>
+
+    <div class="row">
+      <label for="preset">프리셋</label>
+      <select id="preset" class="preset">
+        <option value="p1">1 1:2 Rectangle</option>
+        <option value="p2">2 Chebyshev Linkage</option>
+      </select>
+    </div>
+
+    <fieldset class="params">
+      <legend>파라미터 <small>(길이 mm · 각 ° · 위치 %)</small></legend>
+      <label>AB 주동 <input id="lenA" type="number" value="40" step="1" min="5"></label>
+      <label>BC 커플러 <input id="lenB" type="number" value="80" step="1" min="5"></label>
+      <label>CD 종동 <input id="lenC" type="number" value="40" step="1" min="5"></label>
+      <label>AD 고정 <input id="lenD" type="number" value="80" step="1" min="5"></label>
+      <label>A x <input id="axPos" type="number" value="0" step="1"></label>
+      <label>A y <input id="ayPos" type="number" value="0" step="1"></label>
+      <label>P 링크
+        <select id="ptLink">
+          <option value="crank">주동절</option>
+          <option value="coupler" selected>커플러</option>
+          <option value="rocker">종동절</option>
+        </select>
+      </label>
+      <label>P 위치 <input id="ptPos" type="number" value="50" step="1" inputmode="decimal"></label>
+      <label>φ 고정각 <input id="gndAng" type="number" value="0" step="1"></label>
+    </fieldset>
+
+    <p id="err" class="err" hidden></p>
+
+    <dl class="readout">
+      <div><dt>종동절 각 (<span class="sym psi">ψ</span>)</dt><dd id="rockerOut">–</dd></div>
+      <div class="wide"><dt>Grashof 조건 (s+l ≤ p+q)</dt><dd id="grashofOut">–</dd></div>
+    </dl>
+
+    <ul class="legend">
+      <li><i class="sw driver"></i>주동절</li>
+      <li><i class="sw coupler"></i>커플러</li>
+      <li><i class="sw follower"></i>종동절</li>
+      <li><i class="sw ptrail"></i>부착점 P 궤적</li>
+    </ul>
+    <p class="note">관절과 P점을 드래그하면 기구가 바뀐다. A·D를 옮기면 고정점 위치가 바뀐다. Grashof 조건과 무관하게 동작하고, 조립이 안 되는 각도는 표시하지 않는다.</p>
+  </section>
+  <section class="card">
+    <h2>종동절 각(ψ) – 주동절 각(θ) 그래프 <small>0 ~ 4π rad</small></h2>
+    <svg id="graph" viewBox="0 0 640 200" role="img" aria-label="주동절 각에 대한 종동절 각 그래프"></svg>
+  </section>
+</main>
+<script src="main.js"></script>
+</body>
+</html>
