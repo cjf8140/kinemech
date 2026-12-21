@@ -14,7 +14,7 @@ body{
   background-color:#fff;
 }
 header,main{
-  max-width:1000px;
+  max-width:1280px;
   margin:0 auto;
   padding:0 clamp(16px,4vw,40px);
 }
@@ -27,8 +27,8 @@ main{
   gap:1rem;
   padding-bottom:clamp(24px,5vw,48px);
 }
-@media (min-width:900px){
-  main{grid-template-columns:1.5fr 1fr;gap:1.5rem;align-items:start}
+@media (min-width:1100px){
+  main{grid-template-columns:1.5fr 1fr 1fr;gap:1.25rem;align-items:start}
 }
 .stage{border:1px solid var(--grid-major);overflow:hidden}
 canvas{display:block;width:100%;aspect-ratio:17/15;touch-action:none}
@@ -42,7 +42,7 @@ canvas{display:block;width:100%;aspect-ratio:17/15;touch-action:none}
 .row{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
 .panel label{font-weight:600}
 .deg{display:flex;align-items:center;gap:.25rem;font:600 1rem ui-monospace,Consolas,monospace;color:#6b7280}
-.panel input[type=number]{
+.panel input[type=number],.params input[type=number]{
   width:5.5rem;
   min-height:44px;
   padding:0 .5rem;
@@ -53,14 +53,16 @@ canvas{display:block;width:100%;aspect-ratio:17/15;touch-action:none}
   border-radius:6px;
   background:#fff;
 }
-.panel input[type=number]:focus{outline:2px solid var(--blue);outline-offset:-1px}
+.panel input[type=number]:focus,.params input[type=number]:focus{outline:2px solid var(--blue);outline-offset:-1px}
 .panel input[type=range]{width:100%;accent-color:var(--blue);height:32px}
 .chk{display:flex;align-items:center;gap:.5rem;min-height:44px;cursor:pointer}
 .chk input{width:18px;height:18px;accent-color:var(--ink)}
 fieldset{border:1px solid var(--grid-major);padding:.5rem .65rem;margin:0;display:grid;gap:.35rem .6rem}
 legend{padding:0 .25rem;font-size:.8rem;color:#6b7280}
 legend small{color:#9ca3af}
-.params{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.params{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-content:start;align-self:start;padding:1rem;gap:.45rem .75rem;background:#fff}
+.params legend{font-size:.95rem;font-weight:600;color:#4b5563}
+.params legend small{font-weight:500}
 .params label{display:flex;align-items:center;justify-content:space-between;gap:.35rem;font-size:.82rem;font-weight:500;white-space:nowrap}
 .params input[type=number]{width:4.4rem;min-height:36px;padding:0 .35rem;font-size:.9rem}
 .params select{width:5.4rem;min-height:36px;padding:0 .25rem;font-size:.85rem}

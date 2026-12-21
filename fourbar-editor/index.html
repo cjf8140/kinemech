@@ -31,25 +31,6 @@
       </select>
     </div>
 
-    <fieldset class="params">
-      <legend>파라미터 <small>(길이 mm · 각 ° · 위치 %)</small></legend>
-      <label>AB 주동 <input id="lenA" type="number" value="40" step="1" min="5"></label>
-      <label>BC 커플러 <input id="lenB" type="number" value="80" step="1" min="5"></label>
-      <label>CD 종동 <input id="lenC" type="number" value="40" step="1" min="5"></label>
-      <label>AD 고정 <input id="lenD" type="number" value="80" step="1" min="5"></label>
-      <label>A x <input id="axPos" type="number" value="0" step="1"></label>
-      <label>A y <input id="ayPos" type="number" value="0" step="1"></label>
-      <label>P 링크
-        <select id="ptLink">
-          <option value="crank">주동절</option>
-          <option value="coupler" selected>커플러</option>
-          <option value="rocker">종동절</option>
-        </select>
-      </label>
-      <label>P 위치 <input id="ptPos" type="number" value="50" step="1" inputmode="decimal"></label>
-      <label>φ 고정각 <input id="gndAng" type="number" value="0" step="1"></label>
-    </fieldset>
-
     <p id="err" class="err" hidden></p>
 
     <dl class="readout">
@@ -65,6 +46,24 @@
     </ul>
     <p class="note">관절과 P점을 드래그하면 기구가 바뀐다. A·D를 옮기면 고정점 위치가 바뀐다. Grashof 조건과 무관하게 동작하고, 조립이 안 되는 각도는 표시하지 않는다.</p>
   </section>
+  <fieldset class="params">
+    <legend>파라미터 <small>(길이 mm · 각 ° · 위치 %)</small></legend>
+    <label>AB 주동 <input id="lenA" type="number" value="40" step="1" min="5"></label>
+    <label>BC 커플러 <input id="lenB" type="number" value="80" step="1" min="5"></label>
+    <label>CD 종동 <input id="lenC" type="number" value="40" step="1" min="5"></label>
+    <label>AD 고정 <input id="lenD" type="number" value="80" step="1" min="5"></label>
+    <label>A x <input id="axPos" type="number" value="0" step="1"></label>
+    <label>A y <input id="ayPos" type="number" value="0" step="1"></label>
+    <label>P 링크
+      <select id="ptLink">
+        <option value="crank">주동절</option>
+        <option value="coupler" selected>커플러</option>
+        <option value="rocker">종동절</option>
+      </select>
+    </label>
+    <label>P 위치 <input id="ptPos" type="number" value="50" step="1" inputmode="decimal"></label>
+    <label>φ 고정각 <input id="gndAng" type="number" value="0" step="1"></label>
+  </fieldset>
   <section class="card">
     <h2>종동절 각(ψ) – 주동절 각(θ) 그래프 <small>0 ~ 4π rad</small></h2>
     <svg id="graph" viewBox="0 0 640 200" role="img" aria-label="주동절 각에 대한 종동절 각 그래프"></svg>
